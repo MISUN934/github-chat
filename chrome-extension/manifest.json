@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Chat",
+  "version": "1.0.0",
+  "description": "Chat on any GitHub repository page. Ask questions and discuss with repo owners.",
+  "permissions": [],
+  "host_permissions": ["https://github.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["chat-widget.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["chat-widget.html", "chat-widget.js", "chat-widget.css"],
+      "matches": ["https://github.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
