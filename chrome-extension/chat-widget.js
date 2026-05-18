@@ -16,6 +16,11 @@
   var db = firebase.firestore();
 
   var myName = localStorage.getItem("github-chat-username") || "";
+  var myUid = localStorage.getItem("github-chat-uid") || "";
+  if (!myUid) {
+    myUid = "uid-" + Math.random().toString(36).substr(2, 9) + "-" + Date.now().toString(36);
+    localStorage.setItem("github-chat-uid", myUid);
+  }
   var messagesEl = document.getElementById("messages");
   var inputEl = document.getElementById("messageInput");
   var sendBtn = document.getElementById("sendBtn");
@@ -80,7 +85,7 @@
   function addMessageToUI(id, data) {
     if (document.getElementById("message-" + id)) return;
 
-    var isSent = data.sender === myName;
+    var isSent = data.uid === myUid;
     var msgEl = document.createElement("div");
     msgEl.id = "message-" + id;
     msgEl.className = "message " + (isSent ? "sent" : "received");
@@ -118,6 +123,7 @@
       .add({
         message: message,
         sender: myName,
+        uid: myUid,
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
       })
       .then(function () {
