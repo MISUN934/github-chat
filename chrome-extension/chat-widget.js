@@ -1,16 +1,7 @@
 // Chat Widget Logic - runs inside iframe on GitHub pages
 (function () {
-  // Firebase config (from original inquid/github-chat)
-  var firebaseConfig = {
-    apiKey: "AIzaSyCIW4NPOTP6L2AZDJyZEkd9PkdNLLp8gbA",
-    authDomain: "inquid-chat.firebaseapp.com",
-    databaseURL: "https://inquid-chat-default-rtdb.firebaseio.com",
-    projectId: "inquid-chat",
-    storageBucket: "inquid-chat.appspot.com",
-    messagingSenderId: "771474336667",
-    appId: "1:771474336667:web:819d6a6fe187018f0a0f3e",
-    measurementId: "G-2SRNLJ8J2X"
-  };
+  // Firebase config loaded from firebase-config.js
+  var firebaseConfig = window.FIREBASE_CONFIG;
 
   firebase.initializeApp(firebaseConfig);
   var db = firebase.firestore();

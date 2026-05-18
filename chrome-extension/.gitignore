@@ -1,0 +1,2 @@
+# Firebase config with real keys - exclude from version control
+firebase-config.js

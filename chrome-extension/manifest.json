@@ -15,7 +15,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["chat-widget.html", "chat-widget.js", "chat-widget.css", "firebase-app.js", "firebase-database.js", "firebase-firestore.js"],
+      "resources": ["chat-widget.html", "chat-widget.js", "chat-widget.css", "firebase-app.js", "firebase-database.js", "firebase-firestore.js", "firebase-config.js"],
       "matches": ["https://github.com/*"]
     }
   ],
